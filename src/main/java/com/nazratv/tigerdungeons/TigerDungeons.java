@@ -8,6 +8,13 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.entity.EntityType;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.PillarBlock;
+import net.minecraft.block.LeavesBlock;
+import net.minecraft.item.BlockItem;
+import net.minecraft.world.Heightmap;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -45,6 +52,22 @@ public class TigerDungeons implements ModInitializer {
     public static final Item TIGER_CRYSTAL = registerItem("tiger_crystal", new Item(new Item.Settings().maxCount(64)));
     public static final Item ANCIENT_FRAGMENT = registerItem("ancient_fragment", new Item(new Item.Settings().maxCount(64)));
 
+    // Custom biome tree blocks and cave crystal. Registered before item-group setup.
+    public static final Block CURSED_LOG = registerBlock("cursed_log",
+        new PillarBlock(AbstractBlock.Settings.copy(Blocks.OAK_LOG)));
+    public static final Block CURSED_LEAVES = registerBlock("cursed_leaves",
+        new LeavesBlock(AbstractBlock.Settings.copy(Blocks.OAK_LEAVES)));
+    public static final Block TIGER_LOG = registerBlock("tiger_log",
+        new PillarBlock(AbstractBlock.Settings.copy(Blocks.OAK_LOG)));
+    public static final Block TIGER_LEAVES = registerBlock("tiger_leaves",
+        new LeavesBlock(AbstractBlock.Settings.copy(Blocks.OAK_LEAVES)));
+    public static final Block ANCIENT_LOG = registerBlock("ancient_log",
+        new PillarBlock(AbstractBlock.Settings.copy(Blocks.OAK_LOG)));
+    public static final Block ANCIENT_LEAVES = registerBlock("ancient_leaves",
+        new LeavesBlock(AbstractBlock.Settings.copy(Blocks.OAK_LEAVES)));
+    public static final Block DARK_CRYSTAL_BLOCK = registerBlock("dark_crystal_block",
+        new Block(AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).luminance(state -> 7)));
+
     // v0.2 catalog prototypes: these eggs currently summon the listed vanilla mob types.
     public static final Item DUNGEON_WOLF_EGG = registerItem("dungeon_wolf_spawn_egg",
         new SpawnEggItem(EntityType.WOLF, 0x3B3028, 0xB68B54, new Item.Settings()));
@@ -68,6 +91,13 @@ public class TigerDungeons implements ModInitializer {
         return Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), item);
     }
 
+    private static Block registerBlock(String name, Block block) {
+        Identifier id = Identifier.of(MOD_ID, name);
+        Registry.register(Registries.BLOCK, id, block);
+        Registry.register(Registries.ITEM, id, new BlockItem(block, new Item.Settings()));
+        return block;
+    }
+
     @Override
     public void onInitialize() {
         Registry.register(Registries.ITEM_GROUP, TIGERDUNGEONS_GROUP_KEY, TIGERDUNGEONS_GROUP);
@@ -79,6 +109,13 @@ public class TigerDungeons implements ModInitializer {
             entries.add(CAVE_STALKER_EGG);
             entries.add(RUIN_GUARDIAN_EGG);
             entries.add(TIGER_SAPLING);
+            entries.add(CURSED_LOG);
+            entries.add(CURSED_LEAVES);
+            entries.add(TIGER_LOG);
+            entries.add(TIGER_LEAVES);
+            entries.add(ANCIENT_LOG);
+            entries.add(ANCIENT_LEAVES);
+            entries.add(DARK_CRYSTAL_BLOCK);
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
@@ -109,27 +146,99 @@ public class TigerDungeons implements ModInitializer {
                         .executes(context -> {
                             ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
                             String biomeName = StringArgumentType.getString(context, "biome");
-                            RegistryKey<Biome> biomeKey = RegistryKey.of(RegistryKeys.BIOME,
-                                Identifier.of(MOD_ID, biomeName));
-                            ServerWorld world = player.getServerWorld();
-                            Pair<BlockPos, RegistryEntry<Biome>> found = world.locateBiome(
-                                entry -> entry.matchesKey(biomeKey),
-                                player.getBlockPos(), 6400, 32, 64);
-                            if (found == null) {
+                            Identifier biomeId = biomeName.contains(":")
+                                ? Identifier.tryParse(biomeName)
+                                : Identifier.of(MOD_ID, biomeName);
+                            if (biomeId == null || !biomeId.getNamespace().equals(MOD_ID)) {
                                 context.getSource().sendError(Text.literal(
-                                    "TigerDungeons: Bu biyom yakinda bulunamadi. Yeni ve kesfedilmemis alan deneyin."));
+                                    "Gecersiz biyom adi. Ornek: tiger_forest"));
                                 return 0;
                             }
-                            BlockPos pos = found.getFirst();
-                            player.teleport(world, pos.getX() + 0.5, pos.getY() + 2.0,
-                                pos.getZ() + 0.5, player.getYaw(), player.getPitch());
+                            RegistryKey<Biome> biomeKey = RegistryKey.of(RegistryKeys.BIOME, biomeId);
+                            ServerWorld world = player.getServerWorld();
+                            boolean underground = biomeId.getPath().equals("dark_caves");
+                            BlockPos destination = locateCustomBiome(world, biomeKey,
+                                player.getBlockPos(), underground);
+                            if (destination == null) {
+                                context.getSource().sendError(Text.literal(
+                                    "TigerDungeons: " + biomeId.getPath()
+                                    + " biyomu bu dunyada aranilan alanda bulunamadi. "
+                                    + "TigerDungeons World presetinde yeni bir dunya kullan."
+                                ));
+                                return 0;
+                            }
+                            player.teleport(world, destination.getX() + 0.5, destination.getY(),
+                                destination.getZ() + 0.5, player.getYaw(), player.getPitch());
                             context.getSource().sendFeedback(() -> Text.literal(
-                                "§6[TigerDungeons] §a" + biomeName + " biyomuna isinlandin!"), false);
+                                "§6[TigerDungeons] §a" + biomeId.getPath()
+                                + " biyomuna isinlandin!"), false);
                             return Command.SINGLE_SUCCESS;
                         })
                     )
                 )
+                .then(literal("biyom")
+                    .executes(context -> {
+                        ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+                        RegistryEntry<Biome> current = player.getServerWorld().getBiome(player.getBlockPos());
+                        String id = current.getKey()
+                            .map(key -> key.getValue().toString())
+                            .orElse("kayitsiz");
+                        context.getSource().sendFeedback(
+                            () -> Text.literal("§6[TigerDungeons] §eBulundugun biyom: §f" + id), false);
+                        return Command.SINGLE_SUCCESS;
+                    })
+                )
             )
         );
     }
-}
+
+    private static BlockPos locateCustomBiome(ServerWorld world, RegistryKey<Biome> biomeKey,
+                                                BlockPos origin, boolean underground) {
+        int[] yLevels = underground
+            ? new int[] {-32, -48, -16}
+            : new int[] {origin.getY(), 64, 0};
+
+        for (int y : yLevels) {
+            Pair<BlockPos, RegistryEntry<Biome>> found = world.locateBiome(
+                entry -> entry.matchesKey(biomeKey),
+                new BlockPos(origin.getX(), y, origin.getZ()),
+                8000, 32, underground ? 16 : 64
+            );
+            if (found == null) {
+                continue;
+            }
+
+            BlockPos foundPos = found.getFirst();
+            if (underground) {
+                // Search nearby for a two-block-high cave air pocket with a solid floor.
+                for (int dx = -8; dx <= 8; dx += 2) {
+                    for (int dz = -8; dz <= 8; dz += 2) {
+                        for (int dy = 24; dy >= -24; dy--) {
+                            BlockPos candidate = foundPos.add(dx, dy, dz);
+                            BlockPos floor = candidate.down();
+                            if (world.getBiome(candidate).matchesKey(biomeKey)
+                                && world.getBlockState(candidate).isAir()
+                                && world.getBlockState(candidate.up()).isAir()
+                                && world.getBlockState(floor).isSolidBlock(world, floor)) {
+                                return candidate;
+                            }
+                        }
+                    }
+                }
+            } else {
+                int surfaceY = world.getTopY(
+                    Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, foundPos.getX(), foundPos.getZ());
+                BlockPos surfaceFloor = new BlockPos(foundPos.getX(), surfaceY - 1, foundPos.getZ());
+                if (world.getBiome(surfaceFloor).matchesKey(biomeKey)) {
+                    return surfaceFloor.up();
+                }
+                if (world.getBiome(foundPos).matchesKey(biomeKey)
+                    && world.getBlockState(foundPos).isAir()
+                    && world.getBlockState(foundPos.up()).isAir()) {
+                    return foundPos;
+                }
+            }
+        }
+        return null;
+    }
+\n}\n

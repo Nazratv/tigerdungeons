@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "tigerdungeons:block/ancient_leaves"
+  }
+}

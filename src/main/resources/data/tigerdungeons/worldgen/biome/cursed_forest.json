@@ -42,11 +42,11 @@
     [],
     [],
     [
-      "minecraft:trees_birch_and_oak",
+      "tigerdungeons:cursed_tree",
       "minecraft:patch_grass_forest",
       "minecraft:flower_flower_forest",
-      "minecraft:red_mushroom_normal",
-      "minecraft:brown_mushroom_normal"
+      "minecraft:brown_mushroom_normal",
+      "minecraft:red_mushroom_normal"
     ],
     []
   ]

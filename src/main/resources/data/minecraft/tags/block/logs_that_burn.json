@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tigerdungeons:cursed_log",
+    "tigerdungeons:tiger_log",
+    "tigerdungeons:ancient_log"
+  ]
+}

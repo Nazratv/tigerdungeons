@@ -3,7 +3,7 @@
   "id": "tigerdungeons",
   "version": "${version}",
   "name": "TigerDungeons",
-  "description": "TigerDungeons 0.5.2: fixes invalid vanilla placed-feature references in custom biome generation for Minecraft 1.21.1.",
+  "description": "TigerDungeons 0.5.3: expanded custom biome distribution and locator, unique biome trees, and glowing cave crystals for Minecraft 1.21.1.",
   "authors": [
     "NazraTV"
   ],

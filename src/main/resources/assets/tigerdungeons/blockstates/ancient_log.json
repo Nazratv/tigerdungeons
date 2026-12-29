@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "tigerdungeons:block/ancient_log"
+    },
+    "axis=z": {
+      "model": "tigerdungeons:block/ancient_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "tigerdungeons:block/ancient_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

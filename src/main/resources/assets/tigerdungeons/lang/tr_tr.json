@@ -7,5 +7,12 @@
   "item.tigerdungeons.cave_stalker_spawn_egg": "Mağara Avcısı Yumurtası",
   "item.tigerdungeons.ruin_guardian_spawn_egg": "Harabe Muhafızı Yumurtası",
   "item.tigerdungeons.tiger_sapling": "Kaplan Ağacı Fidanı",
-  "generator.minecraft.tiger_dungeons": "TigerDungeons Dünyası"
+  "generator.minecraft.tiger_dungeons": "TigerDungeons Dünyası",
+  "block.tigerdungeons.cursed_log": "Lanetli Orman Kütüğü",
+  "block.tigerdungeons.cursed_leaves": "Lanetli Orman Yaprakları",
+  "block.tigerdungeons.tiger_log": "Kaplan Ağacı Kütüğü",
+  "block.tigerdungeons.tiger_leaves": "Kaplan Ağacı Yaprakları",
+  "block.tigerdungeons.ancient_log": "Antik Ağaç Kütüğü",
+  "block.tigerdungeons.ancient_leaves": "Antik Ağaç Yaprakları",
+  "block.tigerdungeons.dark_crystal_block": "Karanlık Kristal Bloğu"
 }

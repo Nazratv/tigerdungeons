@@ -7,5 +7,12 @@
   "item.tigerdungeons.cave_stalker_spawn_egg": "Cave Stalker Spawn Egg",
   "item.tigerdungeons.ruin_guardian_spawn_egg": "Ruin Guardian Spawn Egg",
   "item.tigerdungeons.tiger_sapling": "Tiger Tree Sapling",
-  "generator.minecraft.tiger_dungeons": "TigerDungeons World"
+  "generator.minecraft.tiger_dungeons": "TigerDungeons World",
+  "block.tigerdungeons.cursed_log": "Cursed Forest Log",
+  "block.tigerdungeons.cursed_leaves": "Cursed Forest Leaves",
+  "block.tigerdungeons.tiger_log": "Tiger Tree Log",
+  "block.tigerdungeons.tiger_leaves": "Tiger Tree Leaves",
+  "block.tigerdungeons.ancient_log": "Ancient Tree Log",
+  "block.tigerdungeons.ancient_leaves": "Ancient Tree Leaves",
+  "block.tigerdungeons.dark_crystal_block": "Dark Crystal Block"
 }
