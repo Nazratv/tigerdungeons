@@ -1,14 +1,13 @@
-# TigerDungeons v0.2.0 — Fabric 1.21.1
+# TigerDungeons v0.3.0 — Dark Realms (asset update)
 
-Java 21 / Fabric Loader 0.16.10+ / Fabric API required.
+Minecraft 1.21.1 · Fabric · Java 21
 
-## v0.2.0
-- Adds a dedicated **TigerDungeons** creative inventory tab.
-- Adds three dungeon-themed spawn-egg prototypes and a Tiger Tree Sapling catalog item.
-- `/tigerdungeons` gives the v0.2 catalog items.
+## Included in this package
+- Reworked pixel-art textures for Dungeon Key, Tiger Crystal and Ancient Fragment.
+- Existing v0.2.0 creative tab, item prototypes and `/tigerdungeons` give command are retained.
 
-## Important prototype notes
-The three spawn eggs currently use vanilla entity types: Dungeon Wolf = Wolf, Cave Stalker = Cave Spider, Ruin Guardian = Ravager. They are not custom entity models yet. The Tiger Tree Sapling is currently a catalog item and cannot be planted yet. Custom mob entities, a plantable tree, and naturally generating biomes are planned for later versions.
+## Important status
+This package does NOT yet contain fully custom rendered mob models, registered naturally-generating biomes, a plantable/growing custom tree, `/yenile`, or OP biome teleport commands. Those require entity renderer/model registration, configured/placed world-generation features and safe server-side chunk handling. They must not be advertised as implemented until those systems are added and tested. The current spawn-egg prototypes still summon vanilla entity types, and the Tiger Sapling remains a catalog prototype.
 
 ## Build
-Run `gradle build` with Java 21. The mod JAR is produced in `build/libs/`.
+Use Java 21 and run `gradle build`. Output JAR is in `build/libs/`.
