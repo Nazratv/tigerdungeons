@@ -1,0 +1,47 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.25,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 1120295,
+    "fog_color": 329485,
+    "water_color": 1844789,
+    "water_fog_color": 2568509,
+    "mood_sound": {
+      "sound": "tigerdungeons:dark_caves_ambience",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

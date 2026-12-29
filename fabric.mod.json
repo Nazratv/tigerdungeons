@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "tigerdungeons",
+  "version": "${version}",
+  "name": "TigerDungeons",
+  "description": "TigerDungeons 0.4.0: custom biome definitions, OP biome search command and ambient soundscapes for Minecraft 1.21.1.",
+  "authors": [
+    "NazraTV"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.nazratv.tigerdungeons.TigerDungeons"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
