@@ -3,13 +3,17 @@
   "id": "tigerdungeons",
   "version": "${version}",
   "name": "TigerDungeons",
-  "description": "TigerDungeons - dungeon-themed items and features for Minecraft 1.21.1.",
-  "authors": ["NazraTV"],
+  "description": "TigerDungeons v0.2.0 - custom item group and dungeon-themed item prototypes for Minecraft 1.21.1.",
+  "authors": [
+    "NazraTV"
+  ],
   "contact": {},
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.nazratv.tigerdungeons.TigerDungeons"]
+    "main": [
+      "com.nazratv.tigerdungeons.TigerDungeons"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.10",

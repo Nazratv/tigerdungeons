@@ -1,5 +1,10 @@
 {
   "item.tigerdungeons.dungeon_key": "Zindan Anahtarı",
   "item.tigerdungeons.tiger_crystal": "Kaplan Kristali",
-  "item.tigerdungeons.ancient_fragment": "Kadim Parça"
+  "item.tigerdungeons.ancient_fragment": "Kadim Parça",
+  "itemGroup.tigerdungeons.main": "TigerDungeons",
+  "item.tigerdungeons.dungeon_wolf_spawn_egg": "Zindan Kurdu Yumurtası",
+  "item.tigerdungeons.cave_stalker_spawn_egg": "Mağara Avcısı Yumurtası",
+  "item.tigerdungeons.ruin_guardian_spawn_egg": "Harabe Muhafızı Yumurtası",
+  "item.tigerdungeons.tiger_sapling": "Kaplan Ağacı Fidanı"
 }
