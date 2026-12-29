@@ -6,10 +6,14 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.entity.EntityType;
+import net.minecraft.registry.RegistryEntry;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.SpawnEggItem;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -19,9 +23,23 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import static net.minecraft.server.command.CommandManager.literal;
+import static net.minecraft.server.command.CommandManager.argument;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.server.world.ServerWorld;
+import com.mojang.datafixers.util.Pair;
 
 public class TigerDungeons implements ModInitializer {
     public static final String MOD_ID = "tigerdungeons";
+
+    public static final SoundEvent CURSED_AMBIENCE = registerSound("cursed_forest_ambience");
+    public static final SoundEvent TIGER_AMBIENCE = registerSound("tiger_forest_ambience");
+    public static final SoundEvent RUINS_AMBIENCE = registerSound("ancient_ruins_ambience");
+    public static final SoundEvent CAVES_AMBIENCE = registerSound("dark_caves_ambience");
+
+    private static SoundEvent registerSound(String name) {
+        Identifier id = Identifier.of(MOD_ID, name);
+        return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(id));
+    }
 
     public static final Item DUNGEON_KEY = registerItem("dungeon_key", new Item(new Item.Settings().maxCount(16)));
     public static final Item TIGER_CRYSTAL = registerItem("tiger_crystal", new Item(new Item.Settings().maxCount(64)));
@@ -78,6 +96,39 @@ public class TigerDungeons implements ModInitializer {
                     context.getSource().sendFeedback(() -> Text.literal("§6[TigerDungeons] §aV0.2 katalog eşyaları envanterine eklendi!"), false);
                     return Command.SINGLE_SUCCESS;
                 })
+                .then(literal("git")
+                    .requires(source -> source.hasPermissionLevel(2))
+                    .then(argument("biome", StringArgumentType.word())
+                        .suggests((context, builder) -> {
+                            builder.suggest("cursed_forest");
+                            builder.suggest("tiger_forest");
+                            builder.suggest("ancient_ruins");
+                            builder.suggest("dark_caves");
+                            return builder.buildFuture();
+                        })
+                        .executes(context -> {
+                            ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+                            String biomeName = StringArgumentType.getString(context, "biome");
+                            RegistryKey<Biome> biomeKey = RegistryKey.of(RegistryKeys.BIOME,
+                                Identifier.of(MOD_ID, biomeName));
+                            ServerWorld world = player.getServerWorld();
+                            Pair<BlockPos, RegistryEntry<Biome>> found = world.locateBiome(
+                                entry -> entry.matchesKey(biomeKey),
+                                player.getBlockPos(), 6400, 32, 64);
+                            if (found == null) {
+                                context.getSource().sendError(Text.literal(
+                                    "TigerDungeons: Bu biyom yakinda bulunamadi. Yeni ve kesfedilmemis alan deneyin."));
+                                return 0;
+                            }
+                            BlockPos pos = found.getFirst();
+                            player.teleport(world, pos.getX() + 0.5, pos.getY() + 2.0,
+                                pos.getZ() + 0.5, java.util.Set.of(), player.getYaw(), player.getPitch(), false);
+                            context.getSource().sendFeedback(() -> Text.literal(
+                                "§6[TigerDungeons] §a" + biomeName + " biyomuna isinlandin!"), false);
+                            return Command.SINGLE_SUCCESS;
+                        })
+                    )
+                )
             )
         );
     }

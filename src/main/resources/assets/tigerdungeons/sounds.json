@@ -1,0 +1,34 @@
+{
+  "cursed_forest_ambience": {
+    "sounds": [
+      {
+        "name": "tigerdungeons:cursed_forest_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "tiger_forest_ambience": {
+    "sounds": [
+      {
+        "name": "tigerdungeons:tiger_forest_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "ancient_ruins_ambience": {
+    "sounds": [
+      {
+        "name": "tigerdungeons:ancient_ruins_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "dark_caves_ambience": {
+    "sounds": [
+      {
+        "name": "tigerdungeons:dark_caves_ambience",
+        "stream": true
+      }
+    ]
+  }
+}
