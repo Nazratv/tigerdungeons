@@ -122,7 +122,7 @@ public class TigerDungeons implements ModInitializer {
                             }
                             BlockPos pos = found.getFirst();
                             player.teleport(world, pos.getX() + 0.5, pos.getY() + 2.0,
-                                pos.getZ() + 0.5, java.util.Set.of(), player.getYaw(), player.getPitch(), false);
+                                pos.getZ() + 0.5, player.getYaw(), player.getPitch());
                             context.getSource().sendFeedback(() -> Text.literal(
                                 "§6[TigerDungeons] §a" + biomeName + " biyomuna isinlandin!"), false);
                             return Command.SINGLE_SUCCESS;
