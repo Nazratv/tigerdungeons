@@ -14,5 +14,12 @@
   "block.tigerdungeons.tiger_leaves": "Kaplan Ağacı Yaprakları",
   "block.tigerdungeons.ancient_log": "Antik Ağaç Kütüğü",
   "block.tigerdungeons.ancient_leaves": "Antik Ağaç Yaprakları",
-  "block.tigerdungeons.dark_crystal_block": "Karanlık Kristal Bloğu"
+  "block.tigerdungeons.dark_crystal_block": "Karanlık Kristal Bloğu",
+  "block.tigerdungeons.cursed_grass_block": "Lanetli Çimen Bloğu",
+  "block.tigerdungeons.tiger_grass_block": "Kaplan Çimen Bloğu",
+  "block.tigerdungeons.ancient_grass_block": "Antik Çimen Bloğu",
+  "block.tigerdungeons.dark_stone": "Karanlık Taş",
+  "entity.tigerdungeons.dungeon_wolf": "Zindan Kurdu",
+  "entity.tigerdungeons.cave_stalker": "Mağara Avcısı",
+  "entity.tigerdungeons.ruin_guardian": "Harabe Muhafızı"
 }

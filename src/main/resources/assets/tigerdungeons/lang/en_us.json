@@ -14,5 +14,12 @@
   "block.tigerdungeons.tiger_leaves": "Tiger Tree Leaves",
   "block.tigerdungeons.ancient_log": "Ancient Tree Log",
   "block.tigerdungeons.ancient_leaves": "Ancient Tree Leaves",
-  "block.tigerdungeons.dark_crystal_block": "Dark Crystal Block"
+  "block.tigerdungeons.dark_crystal_block": "Dark Crystal Block",
+  "block.tigerdungeons.cursed_grass_block": "Cursed Grass Block",
+  "block.tigerdungeons.tiger_grass_block": "Tiger Grass Block",
+  "block.tigerdungeons.ancient_grass_block": "Ancient Grass Block",
+  "block.tigerdungeons.dark_stone": "Dark Stone",
+  "entity.tigerdungeons.dungeon_wolf": "Dungeon Wolf",
+  "entity.tigerdungeons.cave_stalker": "Cave Stalker",
+  "entity.tigerdungeons.ruin_guardian": "Ruin Guardian"
 }

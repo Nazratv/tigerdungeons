@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "tigerdungeons:block/tiger_grass_block_top",
+    "side": "tigerdungeons:block/tiger_grass_block_side",
+    "bottom": "tigerdungeons:block/tiger_grass_block_bottom"
+  }
+}
