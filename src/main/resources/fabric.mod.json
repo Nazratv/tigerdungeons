@@ -3,7 +3,7 @@
   "id": "tigerdungeons",
   "version": "${version}",
   "name": "TigerDungeons",
-  "description": "TigerDungeons 0.4.0: custom biome definitions, OP biome search command and ambient soundscapes for Minecraft 1.21.1.",
+  "description": "TigerDungeons 0.5.1: custom world preset tag fix and custom biome world generation for Minecraft 1.21.1.",
   "authors": [
     "NazraTV"
   ],
