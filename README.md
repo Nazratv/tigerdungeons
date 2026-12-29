@@ -1,26 +1,20 @@
-# TigerDungeons v0.4.0 — biome groundwork
+# TigerDungeons v0.5.0 — Biome World Generation
 
-Minecraft 1.21.1 · Fabric · Java 21
+Minecraft Java 1.21.1 / Fabric / Java 21
 
-## Added in this source update
-- Four custom biome registry definitions: `cursed_forest`, `tiger_forest`, `ancient_ruins`, `dark_caves`.
-- Each biome definition enables vanilla cave/canyon carvers and has its own fog/sky/water palette and ambient mood sound.
-- Four original synthesized ambient sound loops are included and registered.
-- OP-only command branch: `/tigerdungeons git <biome>` with tab suggestions. It searches nearby loaded/generated biome terrain and teleports to a matching biome.
-- Existing item group and `/tigerdungeons` item-give command are retained.
+## What changed
+- Adds a selectable `TigerDungeons World` world preset in the Create New World screen.
+- Its Overworld multi-noise biome source includes Cursed Forest, Tiger Forest, Ancient Ruins and Dark Caves, plus a set of vanilla biomes.
+- Nether and End use vanilla generators.
+- `/tigerdungeons git <biome>` remains available to locate registered biomes in generated terrain.
+- Fixes the 1.21.1 player teleport overload used by that command.
+- Adds basic vanilla vegetation features to the forest biomes.
 
-## Important limitations — do not mistake these for finished features
-- **Natural biome distribution is not implemented yet.** The biome JSON definitions are present, but the Overworld biome source has not been modified to place them naturally. Therefore the `/git` search may report that no matching biome exists until biome placement is implemented. Existing worlds do not magically gain these biomes.
-- **Custom mob models/textures are NOT implemented in this version.** The current spawn eggs still summon vanilla Wolf, Cave Spider and Ravager. Their in-world appearances have not been replaced.
-- The included audio is biome ambience, not unique wolf/stalker/guardian voice or attack sounds.
-- The Tiger Sapling is still a catalog item, not a plantable/growing tree.
-- No `/yenile` command is included.
+## Creating a world
+1. Install Fabric Loader 1.21.1 and Fabric API 0.115.6+1.21.1.
+2. Put the main `tigerdungeons-0.5.0.jar` in `.minecraft/mods`.
+3. In Minecraft, choose Create New World.
+4. Open the world type / game rules world preset selector and choose **TigerDungeons World**.
+5. Create a NEW world. Existing chunks in old worlds are not regenerated.
 
-These limitations are stated so the release is not advertised as having features that are not actually implemented.
-
-## Build
-Use Java 21 and Gradle 8.10.2. Run `gradle build`.
-Output JAR: `build/libs/tigerdungeons-0.4.0.jar`.
-
-## Installation
-Install Fabric Loader for Minecraft 1.21.1 and Fabric API 0.115.6+1.21.1, then place the built mod JAR in the `mods` folder.
+Note: this release focuses on biome selection and climate-based distribution. It does not yet add custom cave structures, custom mob models, or custom vegetation blocks. The Dark Caves biome is currently assigned an underground depth climate point; specialized cave carving/structures are planned for a later release.

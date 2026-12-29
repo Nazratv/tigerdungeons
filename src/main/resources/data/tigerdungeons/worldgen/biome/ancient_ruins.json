@@ -41,7 +41,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "minecraft:patch_grass_forest",
+      "minecraft:flower_forest"
+    ],
     []
   ]
 }

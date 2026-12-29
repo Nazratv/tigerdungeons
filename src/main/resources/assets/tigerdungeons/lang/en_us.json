@@ -6,5 +6,6 @@
   "item.tigerdungeons.dungeon_wolf_spawn_egg": "Dungeon Wolf Spawn Egg",
   "item.tigerdungeons.cave_stalker_spawn_egg": "Cave Stalker Spawn Egg",
   "item.tigerdungeons.ruin_guardian_spawn_egg": "Ruin Guardian Spawn Egg",
-  "item.tigerdungeons.tiger_sapling": "Tiger Tree Sapling"
+  "item.tigerdungeons.tiger_sapling": "Tiger Tree Sapling",
+  "generator.minecraft.tiger_dungeons": "TigerDungeons World"
 }
