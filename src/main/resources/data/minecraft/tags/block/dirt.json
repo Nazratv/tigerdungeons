@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tigerdungeons:cursed_grass_block",
+    "tigerdungeons:tiger_grass_block",
+    "tigerdungeons:ancient_grass_block"
+  ]
+}
