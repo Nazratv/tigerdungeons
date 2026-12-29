@@ -3,7 +3,7 @@
   "id": "tigerdungeons",
   "version": "${version}",
   "name": "TigerDungeons",
-  "description": "TigerDungeons 0.5.1: custom world preset tag fix and custom biome world generation for Minecraft 1.21.1.",
+  "description": "TigerDungeons 0.5.2: fixes invalid vanilla placed-feature references in custom biome generation for Minecraft 1.21.1.",
   "authors": [
     "NazraTV"
   ],

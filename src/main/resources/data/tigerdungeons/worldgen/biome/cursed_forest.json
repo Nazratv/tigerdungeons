@@ -44,9 +44,9 @@
     [
       "minecraft:trees_birch_and_oak",
       "minecraft:patch_grass_forest",
-      "minecraft:flower_forest",
-      "minecraft:patch_red_mushroom",
-      "minecraft:patch_brown_mushroom"
+      "minecraft:flower_flower_forest",
+      "minecraft:red_mushroom_normal",
+      "minecraft:brown_mushroom_normal"
     ],
     []
   ]
