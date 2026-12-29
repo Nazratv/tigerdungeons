@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "tigerdungeons",
+  "version": "${version}",
+  "name": "TigerDungeons",
+  "description": "TigerDungeons 0.6.0: custom biomes, grass, fog, mob lairs and mobs for Minecraft 1.21.1.",
+  "authors": [
+    "NazraTV"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.nazratv.tigerdungeons.TigerDungeons"
+    ],
+    "client": [
+      "com.nazratv.tigerdungeons.client.TigerDungeonsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "tigerdungeons.mixins.json"
+  ]
+}
