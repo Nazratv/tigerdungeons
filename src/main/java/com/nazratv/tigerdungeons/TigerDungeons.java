@@ -241,4 +241,5 @@ public class TigerDungeons implements ModInitializer {
         }
         return null;
     }
-\n}\n
+
+}
